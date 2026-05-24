@@ -15,7 +15,8 @@ class PostSerializer
       views_count: post.views_count,
       user_id: post.user_id,
       created_at: post.created_at,
-      updated_at: post.updated_at
+      updated_at: post.updated_at,
+      tags: post.tags.map { |tag| TagSerializer.one(tag) }
     }
   end
 end

@@ -2,6 +2,8 @@ class Api::V1::PostsController < ApplicationController
   before_action :set_post, only: %i[show update destroy publish unpublish]
 
   def create
+    Rails.logger.debug "POST PARAMS: #{params.inspect}"
+    Rails.logger.debug "PERMITTED: #{post_params.inspect}"
     @post = current_user.posts.build(post_params)
     if @post.save
       render json: { data: PostSerializer.one(@post) }, status: :created
