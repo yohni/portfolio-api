@@ -18,7 +18,7 @@ Rails.application.routes.draw do
         end
       end
       resources :uploads, only: %i[create destroy]
-      resources :tags, only: %i[create]
+      resources :tags, only: %i[index create destroy]
     end
   end
 end
